@@ -1,0 +1,15 @@
+.cardMaskNumber {
+  position: absolute;
+  bottom: -0.1em; /* Adjust to move the number. */
+  right: -0.1em; /* Adjust to move the number. */
+  font-size: 15rem; /* Make the number large. */
+  font-weight: 900;
+  line-height: 1; /* Adjust if needed. */
+  z-index: 0; /* Keeps the number behind the card content. */
+  
+  /* Create the masked effect. */
+  background-color: white; /* This background is clipped to the text shape. */
+  color: transparent; /* This makes the text transparent. */
+  -webkit-background-clip: text; /* For cross-browser support. */
+  background-clip: text;
+}

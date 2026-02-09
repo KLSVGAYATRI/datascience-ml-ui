@@ -1,0 +1,55 @@
+export const IconAim = () => {
+  return (
+    <svg
+      version="1.1"
+      id="Icons"
+      height="24"
+      width="24"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32"
+      xmlSpace="preserve"
+    >
+      <line
+        x1="16"
+        y1="16"
+        x2="22"
+        y2="10"
+        fill="none"
+        stroke="#000"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeMiterlimit="10"
+      />
+      <polygon
+        points="30,6 26,6 26,2 22,6 22,10 26,10"
+        fill="none"
+        stroke="#000"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeMiterlimit="10"
+      />
+      <circle
+        cx="16"
+        cy="16"
+        r="6"
+        fill="none"
+        stroke="#000"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeMiterlimit="10"
+      />
+      <path
+        d="M27,9c1.3,2,2,4.4,2,7c0,7.2-5.8,13-13,13S3,23.2,3,16S8.8,3,16,3c2.6,0,5,0.7,7,2"
+        fill="none"
+        stroke="#000"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeMiterlimit="10"
+      />
+    </svg>
+  );
+};

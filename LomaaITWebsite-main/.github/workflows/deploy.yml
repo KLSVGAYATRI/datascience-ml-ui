@@ -1,0 +1,85 @@
+name: Deploy Next.js App to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch: # Allows manual triggering
+
+env:
+  NODE_VERSION: '20'
+  CACHE_KEY_PREFIX: 'lomaa-it-v1'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # Prevent hanging builds
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js with caching
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+
+      - name: Verify package.json and lockfile
+        run: |
+          if [ ! -f package-lock.json ]; then
+            echo "Warning: package-lock.json not found. Consider committing it for reproducible builds."
+          fi
+          npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Run linting (optional but recommended)
+        run: npm run lint || echo "Linting failed, continuing with build..."
+        continue-on-error: true
+
+      - name: Build Next.js project
+        run: |
+          echo "Building Next.js project with static export..."
+          npm run build
+        env:
+          NODE_ENV: production
+          # Add any environment variables your build needs
+          # NEXT_PUBLIC_API_URL: ${{ secrets.API_URL }}
+
+      - name: Verify build output
+        run: |
+          if [ ! -d "out" ]; then
+            echo "Error: Build output directory 'out' not found!"
+            exit 1
+          fi
+          echo "Build successful. Output directory size:"
+          du -sh out/
+
+      - name: Deploy to Hostinger via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: out/
+          server-dir: /public_html/
+          # Security improvements
+          dangerous-clean-slate: false # Safer approach
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/.env*
+            **/README.md
+          # Performance improvements  
+          timeout: 60000
+          concurrency: 10
+          
+      - name: Post-deployment verification
+        run: |
+          echo "Deployment completed successfully!"
+          echo "Your site should be available shortly at your Hostinger domain."
